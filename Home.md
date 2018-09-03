@@ -6,7 +6,7 @@
 
 ## 下一步要实现的功能
 	* 更好的配置证书(猜想 可能是应为我将证书变成手动的,所以她无法识别证书环境)
-	* 尝试打包到禅道
+	* 尝试打包到平台化(多平台话)
 ******************************************************	
 # 环境配置
 ## 检查是否安装 ruby
@@ -24,18 +24,20 @@
     Operation not permitted - /usr/bin/rougify
     *** 解决的方案   sudo gem install -n /usr/local/bin fastlane
 ## 检查Fastlane是否正确安装
-	*fastlane --version  查看版本号
+	* fastlane --version  查看版本号
 # Fastlane配置  每个项目的
 ## Fastlane 初始化
 	* fastlane init  
-## Fastlane 输入内容
-    * puts "请选择要打的URL环境：（1: DEV版本=90001，2: QA版本=90002,3: 生产版本=90003）"      
-      scheme = STDIN.gets
 ## 修改项目工程配置
 	* Settings -> Versioning -> Current Project Version 添加版本号方便获取
 	* Settings -> Versioning -> Versioning System 选择Apple Generic  TODO  不知道什么意思到时候补充
+## 修改 Fastfile项目
+        * 写入脚本内容(使用的是ruby)具体代码请参照demo实现
 ## 执行方法
 	* fastlane development_build   代码里的类
+## Fastlane 输入内容
+    * puts "请选择要打的URL环境：（1: DEV版本=90001，2: QA版本=90002,3: 生产版本=90003）"      
+      scheme = STDIN.gets
 ## 代码实现 demo
 
     # 定义fastlane版本号
@@ -109,4 +111,3 @@
 # 知识点主要来源
  	*  https://www.jianshu.com/p/0a113f754c09
        * https://www.jianshu.com/p/e9f403fa453d?utm_source=oschina-app
-
